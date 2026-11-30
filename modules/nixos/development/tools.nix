@@ -131,7 +131,8 @@ in
 
       # Linters
       ++ [
-        hadolint     # Dockerfile (flycheck dockerfile-hadolint)
+        # TODO: hadolint 2.15.1 fails to build in pinned nixpkgs (language-docker needs time>=1.12.2,<1.14; not cached). Check: re-enable after flake update once cache.nixos.org has it.
+        # hadolint     # Dockerfile (flycheck dockerfile-hadolint)
         libxml2      # xmllint
         shellcheck   # shell — bash-language-server shells out to it for diagnostics
         tflint       # Terraform (flycheck terraform-tflint)

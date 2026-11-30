@@ -33,6 +33,10 @@ python3.pkgs.buildPythonApplication {
     watchdog
   ];
 
+  # cocoindex >= 1.3 pins watchdog>=7.0.0; nixpkgs still ships 6.0.0.
+  # TODO: drop once nixpkgs python3.pkgs.watchdog reaches 7.x.
+  pythonRelaxDeps = [ "watchdog" ];
+
   pythonImportsCheck = [ "cocoindex" ];
 
   meta = with lib; {
