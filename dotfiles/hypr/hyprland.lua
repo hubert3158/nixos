@@ -313,7 +313,7 @@ bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }), "previous 
 bind(mainMod .. " + T", hl.dsp.group.toggle(), "group windows into tabs")
 bind(mainMod .. " + Tab", hl.dsp.group.next(), "next tab in group")
 bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.prev(), "previous tab in group")
-bind(mainMod .. " + SHIFT + T", hl.dsp.group.lock_active({ action = "toggle" }), "lock group (gold border)")
+bind(mainMod .. " + SHIFT + T", hl.dsp.group.lock({ action = "toggle" }), "lock group (gold border)")
 
 -- workspace overview (Hyprspace plugin — disabled, does not build on Hyprland
 -- 0.56; see modules/home-manager/desktop/hyprland.nix). When it is re-enabled,
@@ -431,10 +431,12 @@ end)
 
 -- drop-down terminal (SUPER+grave): the first toggle spawns its kitty, every
 -- later one just shows/hides the same window
-hl.workspace_rule({
-    workspace        = "special:dropterm",
-    on_created_empty = "kitty --class dropterm",
-})
+-- (on_created_empty rule is deprecated in 0.57 — use workspace.created event)
+hl.on("workspace.created", function(ws)
+    if ws and ws.name == "special:dropterm" and ws.is_empty then
+        hl.exec_cmd("kitty --class dropterm")
+    end
+end)
 
 
 -- ═══ WINDOW RULES ════════════════════════════════════════════════════════
