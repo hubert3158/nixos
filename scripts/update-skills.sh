@@ -36,8 +36,9 @@ run "plugin marketplaces" claude plugin marketplace update
 
 echo "==> plugins"
 # A for loop, not xargs: plugin update needs stdin to ask for confirmation.
-# @synced plugins come from the claude.ai account and can't be updated here.
-plugins=$(claude plugin list | awk '/❯/ && $2 !~ /@synced$/ { print $2 }')
+# @synced plugins come from the claude.ai account and @builtin plugins ship with
+# Claude Code itself; neither can be updated here.
+plugins=$(claude plugin list | awk '/❯/ && $2 !~ /@(synced|builtin)$/ { print $2 }')
 for plugin in $plugins; do
   echo "--> $plugin"
   run "plugin $plugin" claude plugin update "$plugin"

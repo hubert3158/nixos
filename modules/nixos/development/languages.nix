@@ -151,7 +151,7 @@ in
         gdb           # dape built-in `gdb` c/c++ DAP config
         lldb          # provides lldb-dap for dape's `lldb-dap` config
         # Windows cross-compiler (x86_64-w64-mingw32-gcc), fully cached upstream
-        pkgsCross.mingwW64.buildPackages.gcc
+        pkgsCross.mingw-msvcrt-x86_64.buildPackages.gcc
       ])
 
       # Zig packages

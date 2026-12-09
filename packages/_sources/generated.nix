@@ -8,18 +8,18 @@
 {
   agent-desktop = {
     pname = "agent-desktop";
-    version = "1.3.1";
+    version = "1.4.0";
     src = fetchurl {
-      url = "https://registry.npmjs.org/agent-desktop/-/agent-desktop-1.3.1.tgz";
-      sha256 = "sha256-8T0UzybAO5FXtS4lgWS+PE5+ZzBDt/EqLwpl3H/YGHA=";
+      url = "https://registry.npmjs.org/agent-desktop/-/agent-desktop-1.4.0.tgz";
+      sha256 = "sha256-Mt1Alyam5+L6aX4hyt2fGAGwl3ERYRcqVnQCaCDT3BM=";
     };
   };
   cocoindex = {
     pname = "cocoindex";
-    version = "1.3.1";
+    version = "1.4.0";
     src = fetchurl {
-      url = "https://files.pythonhosted.org/packages/cp311/c/cocoindex/cocoindex-1.3.1-cp311-abi3-manylinux_2_28_x86_64.whl";
-      sha256 = "sha256-OuHI3epyg+zsre0JGsEl+4qxTgfMYKIvIFwF+LMAG8w=";
+      url = "https://files.pythonhosted.org/packages/cp311/c/cocoindex/cocoindex-1.4.0-cp311-abi3-manylinux_2_28_x86_64.whl";
+      sha256 = "sha256-Er5GpJ6NVP9VcLHxTUktIhUj7+sc5e3fA6bO3uiCvHo=";
     };
   };
   gridcraft = {
@@ -32,18 +32,18 @@
   };
   raea = {
     pname = "raea";
-    version = "0.1.13";
+    version = "0.1.17";
     src = fetchurl {
-      url = "https://github.com/shinyobjectz/raea/releases/download/v0.1.13/raea-0.1.13-linux-x86_64.tar.gz";
-      sha256 = "sha256-4qJxmsJm5Hkou+nLAxVKpes8z0vHN03MzEFkFw5NBRw=";
+      url = "https://github.com/shinyobjectz/raea/releases/download/v0.1.17/raea-0.1.17-linux-x86_64.tar.gz";
+      sha256 = "sha256-QxeYKKDUt8aJvFhB2x3fT6qvkTLF4cVSXBkdoAvXu0Y=";
     };
   };
   sigmap = {
     pname = "sigmap";
-    version = "8.88.0";
+    version = "8.89.0";
     src = fetchurl {
-      url = "https://registry.npmjs.org/sigmap/-/sigmap-8.88.0.tgz";
-      sha256 = "sha256-lIGnV+ADrDqEvsNQLC6LhQXY8IbLjhT0GooePJyHSHg=";
+      url = "https://registry.npmjs.org/sigmap/-/sigmap-8.89.0.tgz";
+      sha256 = "sha256-J48athDU8cfiKo6umi936B8HeyfG4fHLtTcHMgM8U/s=";
     };
   };
 }
