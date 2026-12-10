@@ -26,6 +26,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Blip — send files to people/devices anywhere. Prebuilt binary tarball
+    # (autoPatchelf only, nothing compiled). Update: nix flake update blip
+    blip = {
+      url = "github:blip-net/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Kanagawa flavor for yazi (Himal, docs/THEME.md)
     kanagawa-yazi = {
       url = "github:dangooddd/kanagawa.yazi";
@@ -85,6 +92,9 @@
 
           # Import all custom NixOS modules
           ./modules/nixos
+
+          # Blip module (programs.blip.*, enabled in hosts/common)
+          inputs.blip.nixosModules.default
 
           # Host-specific configuration
           ./hosts/${hostname}

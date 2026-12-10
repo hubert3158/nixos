@@ -153,6 +153,9 @@ in {
   # KDE Connect: file sending + clipboard sync with the Windows machine (and phones).
   # Opens its firewall range, TCP+UDP 1714-1764. Daemon + tray: modules/home-manager/desktop/kdeconnect.nix
   programs.kdeconnect.enable = true;
+  # Blip: send files to people/devices over the internet (no LAN needed).
+  # Autostarts in the background at login via XDG autostart (uwsm runs it).
+  programs.blip.enable = true;
 
   # Steam
   programs.steam.enable = true;
