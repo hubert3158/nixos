@@ -80,7 +80,19 @@ in {
         # "build" only downloads Google's prebuilt tarball + wraps it in an FHS
         # env — nothing compiles. SDK/emulator are fetched by its SDK manager
         # into ~/Android/Sdk. /dev/kvm is already 0666, no kvm group needed.
-        android-studio
+        # Wrapped so its bundled Java ATK bridge can find libatk: without it the
+        # IDE never joins the AT-SPI bus, and screen readers and agent-desktop
+        # see no window at all. Turned on by
+        # -Djavax.accessibility.assistive_technologies=org.GNOME.Accessibility.AtkWrapper
+        # in ~/.config/Google/AndroidStudio*/studio64.vmoptions.
+        (symlinkJoin {
+          name = "android-studio-a11y";
+          paths = [android-studio];
+          nativeBuildInputs = [makeWrapper];
+          postBuild = ''
+            wrapProgram $out/bin/android-studio --prefix LD_LIBRARY_PATH : ${at-spi2-core}/lib
+          '';
+        })
         android-tools # adb/fastboot (cached)
         # EnableLater
         # zed-editor
