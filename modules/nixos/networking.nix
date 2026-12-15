@@ -44,6 +44,7 @@ in {
       type = lib.types.listOf lib.types.port;
       default = [
         4242 # lan-mouse (keyboard/mouse sharing with the Windows machine, DTLS)
+        5353 # mDNS: adb finds a phone with Wireless debugging on (Android Studio Pair over Wi-Fi)
       ];
       description = "Allowed UDP ports in firewall";
     };
