@@ -76,6 +76,12 @@ in {
       ]
       # Development packages
       ++ (lib.optionals cfg.enableDevelopment [
+        # Android Studio: unfree, so never in cache.nixos.org, but the local
+        # "build" only downloads Google's prebuilt tarball + wraps it in an FHS
+        # env — nothing compiles. SDK/emulator are fetched by its SDK manager
+        # into ~/Android/Sdk. /dev/kvm is already 0666, no kvm group needed.
+        android-studio
+        android-tools # adb/fastboot (cached)
         # EnableLater
         # zed-editor
         lazygit
